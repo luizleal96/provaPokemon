@@ -1,156 +1,299 @@
-# PokeExplorer 🎮
+# 🔴 PokeExplorer - Gerenciador de Cards Pokémon
 
-Uma aplicação web interativa desenvolvida com **Next.js 14** que permite explorar e descobrir informações detalhadas sobre Pokémon utilizando a **PokéAPI**.
+> Aplicação Full Stack para gerenciamento de cards Pokémon com **Next.js**, **Prisma** e autenticação por **JWT**.
 
-## 📋 Visão Geral
+## ✨ Funcionalidades Principais
 
-PokeExplorer é um catálogo interativo de Pokémon que demonstra domínio prático de conceitos fundamentais do Next.js, incluindo:
+### 🔐 Autenticação e Segurança
+- ✅ Cadastro de usuários
+- ✅ Login com JWT
+- ✅ Logout com limpeza de sessão
+- ✅ Senhas criptografadas com bcrypt
+- ✅ Rotas protegidas por middleware
+- ✅ Cookies seguros (httpOnly, sameSite)
+- ✅ Controle de sessão com expiração
 
-- ✅ Estrutura de rotas com App Router
-- ✅ Rotas dinâmicas com parâmetros
-- ✅ Componentização e reutilização
-- ✅ Consumo de API pública com requisições GET
-- ✅ Navegação entre páginas com Link
-- ✅ Server Components e data fetching
+### 🎴 Gerenciamento de Cards
+- ✅ **Criar** cards com todos os detalhes
+- ✅ **Listar** cards do usuário
+- ✅ **Editar** cards existentes
+- ✅ **Excluir** cards
+- ✅ **Buscar** cards por nome
 
-## 🚀 Funcionalidades
+### 📋 Campos de Card Pokémon
+- Nome do Pokémon
+- Tipo
+- HP (Pontos de Vida)
+- Ataque Principal
+- Descrição
+- Imagem do Pokémon
+- Raridade
+- Data de Criação
 
-### Página Principal (`/`)
-- Listagem de 20 Pokémon da PokéAPI
-- Exibição de imagem e nome de cada Pokémon
-- Cards clicáveis que redirecionam para a página de detalhes
-- Link para acessar a página "Sobre"
+### 🎨 Interface
+- Dashboard intuitivo
+- Formulários responsivos
+- Layout mobile-friendly
+- Temas personalizados
 
-### Página de Detalhes (`/pokemon/[name]`)
-- Nome, ID e imagem oficial do Pokémon
-- Tipos de Pokémon (com cores distintas)
-- Peso e altura em unidades apropriadas
-- 3 primeiras habilidades do Pokémon
-- Navegação de volta para o catálogo
+## 📋 Pré-requisitos
 
-### Página Sobre (`/sobre`)
-- Informações do desenvolvedor
-- Descrição do projeto
-- Tecnologias utilizadas
-- Requisitos atendidos
-- Instruções de execução
+- **Node.js** 20+ 
+- **npm** ou **yarn**
+- **Conta NeonDB** (banco PostgreSQL gratuito)
+- **Git**
 
-## 🛠️ Tecnologias Utilizadas
+## 🚀 Instalação Passo a Passo
 
-- **Next.js 14** - Framework React com App Router
-- **React 18** - Biblioteca UI
-- **TypeScript** - Tipagem estática
-- **Tailwind CSS** - Estilização responsiva
-- **PokéAPI** - API gratuita de Pokémon (https://pokeapi.co)
-
-## 📦 Estrutura do Projeto
-
-```
-pokeexplorer/
-├── src/
-│   ├── app/
-│   │   ├── page.tsx              # Rota principal - listagem
-│   │   ├── layout.tsx            # Layout raiz com Header e Footer
-│   │   ├── globals.css           # Estilos globais
-│   │   ├── sobre/
-│   │   │   └── page.tsx          # Página estática /sobre
-│   │   └── pokemon/
-│   │       └── [name]/
-│   │           └── page.tsx      # Rota dinâmica /pokemon/:name
-│   └── components/
-│       ├── Header.tsx            # Cabeçalho da aplicação
-│       ├── Footer.tsx            # Rodapé com créditos
-│       └── PokemonCard.tsx       # Card de Pokémon para listagem
-├── public/                       # Arquivos estáticos
-├── package.json
-├── tsconfig.json
-├── tailwind.config.ts
-├── next.config.ts
-└── README.md
-```
-
-## 🏃 Como Executar Localmente
-
-### Pré-requisitos
-- Node.js 16.x ou superior
-- npm, yarn, pnpm ou bun
-
-### Passos de Instalação
-
-1. **Clone o repositório**
-   ```bash
-   git clone https://github.com/usuario/pokeexplorer.git
-   cd pokeexplorer
-   ```
-
-2. **Instale as dependências**
-   ```bash
-   npm install
-   ```
-
-3. **Execute o servidor de desenvolvimento**
-   ```bash
-   npm run dev
-   ```
-
-4. **Abra no navegador**
-   Acesse [http://localhost:3000](http://localhost:3000) para ver a aplicação em ação.
-
-## 📝 Scripts Disponíveis
-
+### 1️⃣ Clone o Repositório
 ```bash
-# Desenvolvimento com hot reload
-npm run dev
-
-# Build para produção
-npm run build
-
-# Executar versão de produção
-npm run start
-
-# Lint e verificação de código
-npm run lint
+git clone https://github.com/seu-usuario/pokeexplorer.git
+cd pokeexplorer
 ```
 
-## 🌐 Deploy
+### 2️⃣ Instale as Dependências
+```bash
+npm install
+```
 
-A aplicação pode ser facilmente deployada na **Vercel** (recomendado para Next.js):
+### 3️⃣ Configure as Variáveis de Ambiente
 
-1. Faça push do seu código para o GitHub
-2. Acesse [vercel.com](https://vercel.com)
-3. Importe o repositório
-4. Vercel detectará automaticamente que é um projeto Next.js
-5. Clique em "Deploy"
+**Copie o arquivo de exemplo:**
+```bash
+cp .env.example .env
+```
 
-A aplicação estará disponível em `https://seu-projeto.vercel.app`
+**Abra o arquivo `.env` e configure:**
 
-## 🎯 Requisitos Técnicos Atendidos
+#### Opção A: Usar NeonDB (Recomendado)
+1. Acesse [https://console.neon.tech](https://console.neon.tech)
+2. Crie uma nova conta/projeto
+3. Copie a connection string PostgreSQL
+4. Cole em `DATABASE_URL` no `.env`:
 
-| Req. | Descrição | Status |
-|------|-----------|--------|
-| R1 | Projeto Next.js com App Router v14+ | ✅ |
-| R2 | Rota principal com 20 Pokémon da PokéAPI | ✅ |
-| R3 | Rota dinâmica /pokemon/[name] com detalhes | ✅ |
-| R4 | 3+ componentes reutilizáveis | ✅ |
-| R5 | Navegação com Link do Next.js | ✅ |
-| R6 | Página /sobre estática | ✅ |
+```env
+DATABASE_URL="postgresql://user:password@ep-xxxxx.region.neon.tech/dbname"
+JWT_SECRET="generate-a-random-string-here-min-32-chars"
+NODE_ENV="development"
+```
 
-## 📚 Referências
+#### Opção B: Usar PostgreSQL Local
+```env
+DATABASE_URL="postgresql://postgres:password@localhost:5432/pokeexplorer"
+JWT_SECRET="sua-chave-secreta-super-segura"
+NODE_ENV="development"
+```
 
-- [Documentação Next.js](https://nextjs.org/docs)
-- [PokéAPI Docs](https://pokeapi.co/docs/v2)
-- [Tailwind CSS](https://tailwindcss.com)
+### 4️⃣ Configure o Banco de Dados
 
-## 👨‍🎓 Aluno
+**Gere o cliente Prisma:**
+```bash
+npx prisma generate
+```
 
-**Nome:** Aluno FAETERJ  
-**Disciplina:** Programação e Design para Web II  
-**Instituição:** FAETERJ - Barra Mansa
+**Crie as tabelas no banco:**
+```bash
+npx prisma db push
+```
+
+**Opcional - Visualize os dados com Prisma Studio:**
+```bash
+npx prisma studio
+```
+
+### 5️⃣ Inicie a Aplicação
+```bash
+npm run dev
+```
+
+A aplicação estará disponível em: **[http://localhost:3000](http://localhost:3000)**
+
+## 📦 Scripts Disponíveis
+
+| Script | Descrição |
+|--------|-----------|
+| `npm run dev` | Inicia servidor de desenvolvimento |
+| `npm run build` | Compila para produção |
+| `npm start` | Executa aplicação em produção |
+| `npm run lint` | Verifica erros com ESLint |
+
+## 🏗️ Estrutura do Projeto
+
+```
+trabalho/
+├── app/                          # Aplicação Next.js
+│   ├── api/
+│   │   ├── auth/
+│   │   │   ├── login/route.ts     # POST - Login de usuário
+│   │   │   ├── logout/route.ts    # POST - Logout
+│   │   │   └── register/route.ts  # POST - Cadastro de usuário
+│   │   └── cards/
+│   │       ├── route.ts           # GET - Listar | POST - Criar card
+│   │       └── [id]/route.ts      # GET - Card específico | PUT - Editar | DELETE - Excluir
+│   ├── dashboard/page.tsx         # Dashboard principal com CRUD
+│   ├── login/
+│   │   ├── LoginForm.tsx          # Componente de formulário
+│   │   └── page.tsx               # Página de login
+│   ├── register/page.tsx          # Página de cadastro
+│   ├── pokemon/[name]/page.tsx    # Página de detalhes do Pokémon
+│   ├── sobre/page.tsx             # Página sobre
+│   ├── layout.tsx                 # Layout principal
+│   ├── page.tsx                   # Home
+│   └── globals.css                # Estilos globais
+├── components/
+│   ├── Header.tsx                 # Cabeçalho da aplicação
+│   ├── Footer.tsx                 # Rodapé
+│   └── PokemonCard.tsx            # Componente do card
+├── lib/
+│   ├── auth.ts                    # Funções de autenticação
+│   └── prisma.ts                  # Cliente Prisma
+├── prisma/
+│   └── schema.prisma              # Schema do banco de dados
+├── public/                        # Arquivos estáticos
+├── middleware.ts                  # Middleware de rotas protegidas
+├── .env.example                   # Variáveis de ambiente exemplo
+├── package.json                   # Dependências do projeto
+├── tsconfig.json                  # Configuração TypeScript
+└── README.md                      # Este arquivo
+```
+
+## 🔒 Variáveis de Ambiente
+
+| Variável | Descrição | Exemplo |
+|----------|-----------|---------|
+| `DATABASE_URL` | URL de conexão PostgreSQL (NeonDB) | `postgresql://user:pass@host:5432/db` |
+| `JWT_SECRET` | Chave secreta para assinar tokens JWT | `sua-chave-super-secreta-min-32-chars` |
+| `NODE_ENV` | Ambiente de execução | `development` ou `production` |
+
+## 🔐 Segurança Implementada
+
+- ✅ Senhas hasheadas com **bcryptjs** (10 rounds)
+- ✅ Tokens JWT com expiração de 7 dias
+- ✅ Cookies **httpOnly** e **secure**
+- ✅ Middleware verificando autenticação
+- ✅ Validação de entrada em formulários
+- ✅ Proteção de rotas no backend
+
+## 📚 Tecnologias Utilizadas
+
+| Tecnologia | Versão | Propósito |
+|-----------|--------|----------|
+| Next.js | 16.2.1 | Framework React Full Stack |
+| React | 19.2.4 | Biblioteca de UI |
+| TypeScript | 5 | Tipagem estática |
+| Prisma | 5.22.0 | ORM para banco de dados |
+| PostgreSQL | 15+ | Banco de dados relacional |
+| JWT | 9.0.3 | Autenticação stateless |
+| Bcryptjs | 3.0.3 | Hash de senhas |
+| Tailwind CSS | 4 | Framework de estilos |
+
+## 📝 Fluxo de Autenticação
+
+```
+1. Usuário se registra/faz login
+   ↓
+2. Senha é hasheada com bcryptjs
+   ↓
+3. Usuário criado no banco de dados
+   ↓
+4. JWT é gerado e armazenado em cookie httpOnly
+   ↓
+5. Middleware valida token em rotas protegidas
+   ↓
+6. Usuário acessa dashboard com acesso garantido
+```
+
+## 🧪 Testando a API
+
+### Registrar Usuário
+```bash
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "João Silva",
+    "email": "joao@example.com",
+    "password": "senha123"
+  }'
+```
+
+### Fazer Login
+```bash
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "joao@example.com",
+    "password": "senha123"
+  }'
+```
+
+### Criar Card (Requer autenticação)
+```bash
+curl -X POST http://localhost:3000/api/cards \
+  -H "Content-Type: application/json" \
+  -H "Cookie: token=seu_jwt_token_aqui" \
+  -d '{
+    "name": "Pikachu",
+    "type": "Elétrico",
+    "hp": 35,
+    "attack": "Thunderbolt",
+    "description": "Pokémon elétrico famoso",
+    "imageUrl": "https://example.com/pikachu.png",
+    "rarity": "Rara"
+  }'
+```
+
+## 🐛 Solução de Problemas
+
+### Erro: "NeonDB connection refused"
+- Verificar se a connection string está correta
+- Verificar se o IP está na whitelist do NeonDB
+- Testar conexão: `psql postgresql://...`
+
+### Erro: "Prisma migrations pending"
+```bash
+npx prisma migrate deploy
+```
+
+### Erro: "EADDRINUSE: port 3000 is already in use"
+```bash
+# Linux/Mac
+lsof -i :3000 | grep LISTEN | awk '{print $2}' | xargs kill -9
+
+# Windows
+netstat -ano | findstr :3000
+taskkill /PID <PID> /F
+```
+
+## 📦 Deploy
+
+### Vercel (Recomendado)
+1. Push seu código para GitHub
+2. Acesse [https://vercel.com](https://vercel.com)
+3. Conecte seu repositório
+4. Configure variáveis de ambiente
+5. Deploy automático
+
+### Alternativas
+- **Railway.app** - Suporte PostgreSQL nativo
+- **Render.com** - Hospedagem com banco de dados
+- **AWS/DigitalOcean** - Controle total
+
+## 🤝 Contribuindo
+
+1. Faça um fork
+2. Crie uma branch para sua feature (`git checkout -b feature/MinhaFeature`)
+3. Commit suas mudanças (`git commit -m 'Adiciona MinhaFeature'`)
+4. Push para a branch (`git push origin feature/MinhaFeature`)
+5. Abra um Pull Request
 
 ## 📄 Licença
 
-Este projeto foi desenvolvido como trabalho acadêmico e pode ser utilizado livremente.
+MIT License - veja LICENSE para detalhes
+
+## 📧 Suporte
+
+Para dúvidas ou problemas, abra uma issue no repositório GitHub.
 
 ---
 
-**Desenvolvido em 2026**
+**Desenvolvido com ❤️ usando Next.js e Prisma**
