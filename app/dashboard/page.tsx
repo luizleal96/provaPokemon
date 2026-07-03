@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 interface CardItem {
@@ -134,8 +133,6 @@ export default function DashboardPage() {
           ))}
         </div>
       </div>
-
-      <Link href="/" style={{ color: "#2563eb" }}>← Voltar para o catálogo</Link>
     </div>
   );
 }
